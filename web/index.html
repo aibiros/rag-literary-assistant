@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>红楼问答台</title>
+    <link rel="stylesheet" href="/web/style.css">
+  </head>
+  <body>
+    <div class="page-backdrop"></div>
+    <main class="workspace-shell">
+      <header class="topband">
+        <div class="brand-block">
+          <p class="eyebrow">RAG Literary Assistant</p>
+          <h1>红楼问答台</h1>
+          <p class="deck">面向长文本检索的问答工作台，保留工具效率，也保留一点书卷气。</p>
+        </div>
+        <div class="topband-meta">
+          <div class="meta-pill">
+            <span class="meta-label">模式</span>
+            <strong>证据优先</strong>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-label">状态</span>
+            <strong id="status-chip">待建库</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="workspace-grid">
+        <aside id="kb-panel" class="sidebar-panel">
+          <section class="card hero-card">
+            <p class="section-kicker">Knowledge Base</p>
+            <h2>知识库概览</h2>
+            <p class="muted">
+              当前页面会优先依据已索引文本作答。若证据不足，系统应明确说明而不是自由发挥。
+            </p>
+            <dl class="metric-grid">
+              <div class="metric">
+                <dt>文件数</dt>
+                <dd id="metric-files">-</dd>
+              </div>
+              <div class="metric">
+                <dt>Chunk 数</dt>
+                <dd id="metric-chunks">-</dd>
+              </div>
+            </dl>
+            <p id="status" class="status-text">尚未建立知识库。</p>
+          </section>
+
+          <section class="card action-card">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker">Actions</p>
+                <h2>重建索引</h2>
+              </div>
+              <span class="hint-badge">本页即时生效</span>
+            </div>
+            <div class="action-stack">
+              <button id="use-samples" class="primary-button" type="button">重建样例知识库</button>
+              <button id="use-docs" class="secondary-button" type="button">重建本地文档库</button>
+            </div>
+          </section>
+
+          <section class="card source-card">
+            <p class="section-kicker">Sources</p>
+            <h2>数据说明</h2>
+            <ul class="info-list">
+              <li>样例库来自 `data/samples`</li>
+              <li>本地文档库来自 `data/docs`</li>
+              <li>回答基于已索引文本，不保证超出原文的事实</li>
+            </ul>
+          </section>
+        </aside>
+
+        <section id="conversation-panel" class="conversation-panel">
+          <section class="card conversation-card">
+            <div class="conversation-head">
+              <div>
+                <p class="section-kicker">Conversation</p>
+                <h2>问答区</h2>
+              </div>
+              <p id="composer-context" class="composer-context">可先重建知识库，再提出具体问题。</p>
+            </div>
+
+            <div id="messages" class="message-stream">
+              <article class="message assistant bootstrap-message">
+                <div class="message-meta">系统提示</div>
+                <div class="message-body">
+                  你可以直接提问人物、章节、情节或原文依据。回答会附带引用片段，便于核对来源。
+                </div>
+              </article>
+            </div>
+
+            <form id="chat-form" class="composer">
+              <label class="composer-label" for="question">提出问题</label>
+              <textarea
+                id="question"
+                placeholder="例如：林黛玉为什么吐血？"
+              ></textarea>
+              <div class="composer-foot">
+                <p class="composer-note">回答会优先引用命中的文本证据。</p>
+                <button class="primary-button send-button" type="submit">发送问题</button>
+              </div>
+            </form>
+          </section>
+        </section>
+      </section>
+    </main>
+    <script src="/web/app.js"></script>
+  </body>
+</html>
